@@ -13,32 +13,34 @@ grpc://localhost:50002                       |inactive
 ```
 The output indicates that the grpc server running on localhost:50002 currently does not have reflection active.  To turn on/activate reflection:
 
-> karaf@root()> ecf-grpc:addreflection
-> Server                                       |Reflection
-> grpc://localhost:50002                       |active
-
+```console
+karaf@root()> ecf-grpc:addreflection
+Server                                       |Reflection
+grpc://localhost:50002                       |active
+```
 If reflection is active an evans client can connect to it and get information about the services being exposed
 
-> C:\Users\slewis\Downloads>evans -p 50002 -r
-> 
->   ______
->  |  ____|
->  | |__    __   __   __ _   _ __    ___
->  |  __|   ' ' / /  / _. | | '_ '  / __|
->  | |____   ' V /  | (_| | | | | | '__ ,
->  |______|   '_/    '__,_| |_| |_| |___/
-> 
->  more expressive universal gRPC client
-> 
-> 
-> grpc.health.v1.HealthCheck@127.0.0.1:50002> show services
-> +-------------+-------------+--------------------+---------------------+
-> |   SERVICE   |     RPC     |    REQUEST TYPE    |    RESPONSE TYPE    |
-> +-------------+-------------+--------------------+---------------------+
-> | HealthCheck | Check       | HealthCheckRequest | HealthCheckResponse |
-> | HealthCheck | WatchServer | HealthCheckRequest | HealthCheckResponse |
-> | HealthCheck | WatchClient | HealthCheckRequest | HealthCheckResponse |
-> | HealthCheck | WatchBidi   | HealthCheckRequest | HealthCheckResponse |
-> +-------------+-------------+--------------------+---------------------+
-> 
+```console
+C:\Users\slewis\Downloads>evans -p 50002 -r
+
+  ______
+ |  ____|
+ | |__    __   __   __ _   _ __    ___
+ |  __|   ' ' / /  / _. | | '_ '  / __|
+ | |____   ' V /  | (_| | | | | | '__ ,
+ |______|   '_/    '__,_| |_| |_| |___/
+
+ more expressive universal gRPC client
+
+
+grpc.health.v1.HealthCheck@127.0.0.1:50002> show services
++-------------+-------------+--------------------+---------------------+
+|   SERVICE   |     RPC     |    REQUEST TYPE    |    RESPONSE TYPE    |
++-------------+-------------+--------------------+---------------------+
+| HealthCheck | Check       | HealthCheckRequest | HealthCheckResponse |
+| HealthCheck | WatchServer | HealthCheckRequest | HealthCheckResponse |
+| HealthCheck | WatchClient | HealthCheckRequest | HealthCheckResponse |
+| HealthCheck | WatchBidi   | HealthCheckRequest | HealthCheckResponse |
++-------------+-------------+--------------------+---------------------+
+```
 > grpc.health.v1.HealthCheck@127.0.0.1:50002>
