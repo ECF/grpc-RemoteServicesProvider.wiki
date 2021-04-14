@@ -11,6 +11,7 @@ karaf@root()> ecf-grpc:listreflection
 Server                                       |Reflection
 grpc://localhost:50002                       |inactive
 ```
+
 The output indicates that the grpc server running on localhost:50002 currently does not have reflection active.  To turn on/activate reflection:
 
 ```console
@@ -44,3 +45,39 @@ grpc.health.v1.HealthCheck@127.0.0.1:50002> show services
 +-------------+-------------+--------------------+---------------------+
 ```
 > grpc.health.v1.HealthCheck@127.0.0.1:50002>
+
+evans and grpc_cli have other capabilities such as describing the structure of the request and response types, and calling a remote service.
+
+There is also *removereflection* to make the reflection inactive
+
+```console
+karaf@root()> ecf-grpc:removereflection
+Server                                       |Reflection
+grpc://localhost:50002                       |inactive
+```
+
+Note:  the group name of *ecf-grpc* can usually be ommited, resulting in
+
+```console
+karaf@root()> addreflection
+Server                                       |Reflection
+grpc://localhost:50002                       |active
+```
+
+Also the following synonyms are provided:
+
+addreflection -> ar
+
+listreflection -> lr
+
+removereflection -> rr
+
+so the following will also work 
+
+```console
+karaf@root()> ar
+Server                                       |Reflection
+grpc://localhost:50002                       |active
+```
+
+
