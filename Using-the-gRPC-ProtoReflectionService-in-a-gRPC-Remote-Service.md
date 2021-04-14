@@ -6,10 +6,11 @@ As described in [this tutorial](https://github.com/grpc/grpc-java/blob/master/do
 
 For example, if the HealthCheck impl example is run in an environment (e.g. Karaf) that has an OSGi console, the following commands are available:
 
-> karaf@root()> ecf-grpc:listreflection
-> Server                                       |Reflection
-> grpc://localhost:50002                       |inactive
-
+```console
+karaf@root()> ecf-grpc:listreflection
+Server                                       |Reflection
+grpc://localhost:50002                       |inactive
+```
 The output indicates that the grpc server running on localhost:50002 currently does not have reflection active.  To turn on/activate reflection:
 
 > karaf@root()> ecf-grpc:addreflection
